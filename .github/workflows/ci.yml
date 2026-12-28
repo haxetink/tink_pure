@@ -8,10 +8,11 @@ on:
 jobs:
   test:
 
-    runs-on: ${{ matrix.target == 'php' && 'ubuntu-24.04' || 'ubuntu-latest' }}
+    runs-on: ${{ (matrix.target == 'php' || matrix.target == 'cs') && 'ubuntu-24.04' || 'ubuntu-latest' }}
     continue-on-error: ${{ matrix.haxe-version == 'nightly' }}
 
     strategy:
+      fail-fast: false
       matrix:
         haxe-version:
           - stable
